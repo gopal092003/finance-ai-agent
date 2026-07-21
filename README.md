@@ -1,142 +1,193 @@
-# 💰 Finance AI Agent System (Multi-Agent + RAG)
+# Finance AI Agent System
 
-A production-ready, modular **Finance AI Assistant** built using a **multi-agent architecture + Retrieval-Augmented Generation (RAG)** — designed to analyze financial data, process invoices, and generate actionable insights.
-
-🔗 Repo: https://github.com/gopal092003/finance-ai-agent
+A modular AI assistant for financial document analysis built with a multi-agent architecture and Retrieval-Augmented Generation (RAG). The system processes invoices and financial documents, retrieves relevant context, performs financial analysis, and generates structured reports through coordinated AI agents.
 
 ---
 
-## 🚀 What This Project Does
+## Overview
 
-This system acts as an **AI-powered finance assistant** that can:
-
-* 📂 Ingest financial documents (PDF, CSV)
-* 🔍 Retrieve relevant context using RAG
-* 📊 Analyze transactions and invoices
-* 🤖 Run multiple specialized agents
-* 📝 Generate structured financial reports
-* 💡 Suggest actionable insights
+This project demonstrates how multi-agent systems and Retrieval-Augmented Generation can be combined to automate financial document analysis. It supports document ingestion, semantic retrieval, agent-based reasoning, and report generation through a modular architecture that can be extended with additional agents or data sources.
 
 ---
 
-## 🧠 Core Architecture
+## Features
 
-### 1. System Architecture Diagram
-
-![System Architecture](docs/images/system_architecture.png)
-
----
-
-### 2. RAG Pipeline Flow
-
-![RAG Pipeline](docs/images/rag_pipeline.png)
-
----
-
-### 3. Multi-Agent Workflow Diagram
-
-![Agent Workflow](docs/images/agent_workflow.png)
+- Multi-agent workflow for financial analysis
+- Retrieval-Augmented Generation (RAG)
+- PDF and CSV document processing
+- Semantic search using vector embeddings
+- Automated financial report generation
+- Modular and extensible architecture
+- FastAPI REST API
+- Docker support
 
 ---
 
-### 4. Data Flow Diagram
+## System Architecture
 
-![Data Flow](docs/images/data_flow.png)
+The platform is organized into independent components responsible for document processing, retrieval, reasoning, and report generation.
 
----
-
-## ⚙️ Tech Stack
-
-| Layer     | Technology                            |
-| --------- | ------------------------------------- |
-| Backend   | FastAPI                               |
-| LLM       | Groq (free) + Ollama (local fallback) |
-| RAG       | FAISS + HuggingFace embeddings        |
-| Agents    | Custom multi-agent system             |
-| Parsing   | pdfplumber, PyMuPDF, pandas           |
-| Storage   | Local JSON (zero cost)                |
-| Container | Docker                                |
+<p align="center">
+  <img src="docs/images/system_architecture.png" alt="System Architecture" width="900"/>
+</p>
 
 ---
 
-## 🧩 Project Structure
+## RAG Pipeline
+
+Documents are parsed, converted into embeddings, indexed, and retrieved to provide relevant context for the language model.
+
+<p align="center">
+  <img src="docs/images/rag_pipeline.png" alt="RAG Pipeline" width="900"/>
+</p>
+
+---
+
+## Multi-Agent Workflow
+
+The application coordinates specialized agents to complete complex financial analysis tasks.
+
+<p align="center">
+  <img src="docs/images/agent_workflow.png" alt="Multi-Agent Workflow" width="900"/>
+</p>
+
+The workflow consists of:
+
+1. Retrieve relevant financial context.
+2. Analyze transactions and documents.
+3. Generate structured reports.
+4. Return actionable insights.
+
+---
+
+## Data Flow
+
+The following diagram illustrates how data moves through the system from document upload to report generation.
+
+<p align="center">
+  <img src="docs/images/data_flow.png" alt="Data Flow" width="900"/>
+</p>
+
+---
+
+## Technology Stack
+
+### Backend
+
+- Python
+- FastAPI
+
+### Language Models
+
+- Groq API
+- Ollama (local fallback)
+
+### Retrieval
+
+- FAISS
+- Hugging Face Embeddings
+
+### Document Processing
+
+- pdfplumber
+- PyMuPDF
+- Pandas
+
+### Storage
+
+- Local JSON
+
+### Infrastructure
+
+- Docker
+
+---
+
+## Project Structure
 
 ```
 app/
-├── agents/         # Multi-agent system
-├── rag/            # RAG pipeline
-├── llm/            # LLM integrations
-├── services/       # Business logic
-├── parsers/        # File parsing
-├── api/            # FastAPI routes
+├── agents/          # Multi-agent workflow
+├── api/             # FastAPI routes
+├── llm/             # LLM integrations
+├── parsers/         # Document parsing
+├── rag/             # Retrieval pipeline
+└── services/        # Business logic
 ```
 
 ---
 
-## 🧠 Agents Overview
+## Agent Architecture
 
-| Agent        | Responsibility                  |
-| ------------ | ------------------------------- |
-| Research     | Retrieve + summarize data (RAG) |
-| Finance      | Perform financial analysis      |
-| Editor       | Generate final reports          |
-| Orchestrator | Plan + execute workflow         |
-
----
-
-## 🔄 How It Works (Simple Flow)
-
-1. Upload data (CSV/PDF)
-2. Documents are processed and embedded
-3. Query triggers agent workflow:
-
-   * Research Agent → fetch context
-   * Finance Agent → analyze data
-   * Editor Agent → generate report
-4. Output: structured financial insights
+| Agent | Responsibility |
+|--------|----------------|
+| Orchestrator | Coordinates the workflow |
+| Research | Retrieves relevant context using RAG |
+| Finance | Performs financial analysis |
+| Editor | Generates the final report |
 
 ---
 
-## 🛠️ Setup Instructions
+## Workflow
 
-### 1. Clone repo
+1. Upload financial documents (PDF or CSV).
+2. Extract and preprocess document content.
+3. Generate vector embeddings.
+4. Retrieve relevant information using RAG.
+5. Execute the multi-agent workflow.
+6. Generate a structured financial report.
 
-```bash
+---
+
+## Installation
+
+Clone the repository:
+
+```
 git clone https://github.com/gopal092003/finance-ai-agent
+
 cd finance-ai-agent
 ```
 
-### 2. Setup environment
-
-```bash
-cp .env.example .env
-```
-
-Add your API key:
+Install dependencies:
 
 ```
-GROQ_API_KEY=your_key_here
-```
-
-### 3. Install dependencies
-
-```bash
 pip install -r requirements.txt
 ```
 
-### 4. Load sample data
+---
 
-```bash
+## Configuration
+
+Copy the example environment file:
+
+```
+cp .env.example .env
+```
+
+Configure your API key:
+
+```env
+GROQ_API_KEY=your_api_key
+```
+
+---
+
+## Running the Application
+
+Load the sample dataset:
+
+```
 python scripts/data/load_sample_data.py
 ```
 
-### 5. Run application
+Start the application:
 
-```bash
+```
 python run.py
 ```
 
-### 6. API Docs
+Swagger documentation:
 
 ```
 http://localhost:8000/docs
@@ -144,44 +195,55 @@ http://localhost:8000/docs
 
 ---
 
-## 🐳 Run with Docker
+## Docker
 
-```bash
+Build and run the project using Docker Compose:
+
+```
 docker-compose up --build
 ```
 
 ---
 
-## 📡 API Endpoints
+## API Endpoints
 
-| Endpoint        | Description     |
-| --------------- | --------------- |
-| /api/v1/health  | Health check    |
-| /api/v1/upload  | Upload files    |
-| /api/v1/analyze | Run AI workflow |
-| /api/v1/report  | Generate report |
-
----
-
-## ⚠️ Limitations (Honest)
-
-* No authentication (yet)
-* Local JSON storage (not scalable)
-* Sync execution (no async jobs)
-* Free LLMs → limited accuracy vs GPT-4
+| Endpoint | Description |
+|----------|-------------|
+| `/api/v1/health` | Health check |
+| `/api/v1/upload` | Upload financial documents |
+| `/api/v1/analyze` | Execute the analysis workflow |
+| `/api/v1/report` | Generate structured reports |
 
 ---
 
-## 💡 Future Improvements
+## Current Limitations
 
-* Add authentication & RBAC
-* Replace JSON with database
-* Add UI dashboard
-* Streaming responses
-* Better financial forecasting models
+- Local JSON storage
+- No authentication
+- Synchronous execution
+- Depends on external LLM APIs for inference
 
 ---
 
-## 🤝 Contributing
+## Future Improvements
 
-Feel free to fork, improve, and submit PRs.
+- Authentication and role-based access control
+- Database integration
+- Asynchronous task processing
+- Streaming responses
+- Financial forecasting modules
+- Web dashboard
+
+---
+
+## Author
+
+**Gopal Gupta**
+
+GitHub: https://github.com/gopal092003
+
+---
+
+## License
+
+This project is licensed under the MIT License.
